@@ -3,6 +3,7 @@ import "dotenv/config";
 import cors from 'cors';
 import connectDB from './configs/db.js';
 import {clerkMiddleware} from '@clerk/express'
+import clerkWebhooks from './controllers/clerkWebhooks.js';
 connectDB()
 
 
@@ -15,6 +16,11 @@ app.use(cors());
 //middleware
 app.use(express.json())
 app.use(clerkMiddleware())
+
+
+//api to listen for clerk webhooks
+app.use('/api/webhooks/clerk',clerkWebhooks);
+
 
 
 app.get('/', (req, res) => {
